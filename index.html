@@ -288,7 +288,11 @@ main{padding-top:6px;}
 .food-btn{display:block; width:100%; margin:12px 0 0; padding:12px; border:0; border-radius:12px; background:var(--vermillion); color:#fff; font-size:16px; font-weight:700;}
 .food-phr{margin-top:22px;}
 .food-phr h3, .food-warn h3{font-family:var(--serif); font-size:18px; margin:0 0 8px;}
+.food-phr .row{position:relative; padding-inline-end:58px !important; }
 .food-phr .row{background:var(--paper-alt); border:1px solid var(--line); border-radius:12px; padding:10px 14px; margin-bottom:8px;}
+.say{position:absolute; top:10px; inset-inline-end:10px; width:42px; height:42px; border-radius:50%; border:0; background:var(--indigo); color:#fff; font-size:19px; box-shadow:0 2px 6px rgba(0,0,0,.2);}
+.say.on{background:var(--vermillion);}
+.food-btn.say-all{background:var(--indigo); position:static; width:100%; height:auto; border-radius:12px; font-size:16px;}
 .food-phr .q{font-size:20px; font-weight:700; direction:ltr; text-align:left;}
 .food-phr .r{font-size:13px; color:var(--ink-soft); direction:ltr; text-align:left; margin-top:2px;}
 .food-phr .m{font-size:14.5px; margin-top:4px;}
@@ -301,6 +305,15 @@ main{padding-top:6px;}
 #foodFull .close{position:sticky; top:0; float:right; border:0; background:#eee; border-radius:50%; width:40px; height:40px; font-size:20px;}
 .view-tabs button{white-space:nowrap;}
 @media (max-width:480px){.view-tabs button{padding-left:4px !important; padding-right:4px !important; font-size:14px !important;}}
+.view-video{display:none;} .view-video.show{display:block;}
+.vid-wrap{padding:14px 12px 90px;}
+.vid-frame{position:relative; width:100%; height:min(78vh, 720px); border-radius:14px; overflow:hidden; background:#000; box-shadow:0 6px 20px rgba(0,0,0,.18);}
+.vid-frame iframe{position:absolute; inset:0; width:100%; height:100%; border:0;}
+.vid-actions{display:flex; gap:8px; margin-top:10px;}
+.vid-actions button, .vid-actions a{flex:1; display:block; text-align:center; padding:11px; border-radius:12px; border:0; font-size:15px; font-weight:700; text-decoration:none;}
+.vid-actions button{background:var(--vermillion); color:#fff;} .vid-actions a{background:var(--paper-alt); color:var(--indigo); border:1px solid var(--line);}
+.vid-note{font-size:13px; color:var(--ink-soft); margin-top:8px;}
+.view-tabs{overflow-x:auto; scrollbar-width:none;} .view-tabs::-webkit-scrollbar{display:none;}
 .view-fx{display:none;}
 .view-fx.show{display:block;}
 .fx-wrap{padding:24px 22px 90px;}
@@ -491,6 +504,7 @@ footer{padding:20px 0 70px; text-align:center; color:var(--ink-soft); font-size:
       <button type="button" id="tabMap_he" onclick="showView('he','map')">🗺️ מפה</button>
       <button type="button" id="tabFx_he" onclick="showView('he','fx')">💴 מטבע</button>
       <button type="button" id="tabFood_he" onclick="showView('he','food')">🍽️ אוכל</button>
+      <button type="button" id="tabVideo_he" onclick="showView('he','video')">🎬 סרטון</button>
     </div><div class="view-itinerary" id="viewItin_he"><nav class="jump"><div class="wrap"><a href="#reminders_he" style="color:var(--vermillion); font-weight:700;">🔔 תזכורות</a><a href="#tokyo1_he">טוקיו</a><a href="#kawaguchiko_he">האקונה ופוג'י</a><a href="#takayama_he">טקאיאמה — פסטיבל האביב</a><a href="#kyoto_he">קיוטו</a><a href="#hiroshima_he">הירושימה</a><a href="#tokyo2_he">טוקיו (גינזה)</a><a href="#logistics_he">תחבורה ולוגיסטיקה</a><a href="#open_he">נותר לסגור</a></div></nav><main><div class="wrap"><div class="now-card" id="nowCard_he">
       <p class="eyebrow" id="nowEyebrow_he">כרגע</p>
       <h2 id="nowTitle_he"></h2>
@@ -574,7 +588,8 @@ footer{padding:20px 0 70px; text-align:center; color:var(--ink-soft); font-size:
   <p class="jn" lang="ja">魚はできれば少なめでお願いします。<br>食べられないものが入っている料理は、教えていただけますか？<br>ご協力ありがとうございます。</p>
   <p class="he">🇮🇱 <b>בעברית:</b> ארבעתנו לא אוכלים: <b>חזיר</b> וכל מה שעשוי ממנו (בייקון, נקניק, צ׳אשו, בשר טחון, שומן חזיר, מרק עצמות חזיר); <b>שרימפס וסרטנים</b> (גם שרימפס קטנים); <b>צדפות למיניהן</b> (צדפות, סקאלופ, צדפות קטנות); <b>דיונון ותמנון</b> — גם כשהם רק ברוטב, במרק, בציר, בתוספת או במילוי. בקר, עוף וירקות — בסדר. דגים — מעט, אם אפשר. נשמח שתגידו לנו אם מנה מכילה משהו מזה. תודה!</p>
   <p class="en" lang="en">🇬🇧 We (all 4) do not eat <b>pork</b> or anything made from it, <b>shrimp, crab, shellfish</b> (oysters, scallops, clams), <b>squid or octopus</b> — including in sauces, soups, broth, toppings and fillings. Beef, chicken and vegetables are fine; little fish, please. Please tell us if a dish contains any of these. Thank you!</p>
-</div><button type="button" class="food-btn" onclick="foodFull()">📱 פתח במסך מלא להצגה למלצר</button><div class="food-phr"><h3>משפטים שימושיים</h3><div class="row"><div class="q" lang="ja">これに豚肉は入っていますか？</div><div class="r">Kore ni butaniku wa haitte imasu ka?</div><div class="m">יש בזה חזיר?</div></div><div class="row"><div class="q" lang="ja">エビ、カニ、貝、イカ、タコは入っていますか？</div><div class="r">Ebi, kani, kai, ika, tako wa haitte imasu ka?</div><div class="m">יש בזה שרימפס, סרטן, צדפות, דיונון או תמנון?</div></div><div class="row"><div class="q" lang="ja">豚肉なしでお願いします。</div><div class="r">Butaniku nashi de onegaishimasu.</div><div class="m">בלי חזיר, בבקשה.</div></div><div class="row"><div class="q" lang="ja">これを抜いてもらえますか？</div><div class="r">Kore o nuite moraemasu ka?</div><div class="m">אפשר בלי זה? (ולהצביע על המרכיב)</div></div><div class="row"><div class="q" lang="ja">牛肉か鶏肉の料理はありますか？</div><div class="r">Gyūniku ka toriniku no ryōri wa arimasu ka?</div><div class="m">יש מנות עם בקר או עוף?</div></div><div class="row"><div class="q" lang="ja">おすすめは何ですか？</div><div class="r">Osusume wa nan desu ka?</div><div class="m">מה אתם ממליצים?</div></div></div><div class="food-warn"><h3>⚠️ איפה זה מסתתר ביפן</h3><ul><li><b>חזיר:</b> ראמן (מרק טונקוטסו ופרוסות צ׳אשו), גיוזה, טונקטסו וקטסו־דון, קארי יפני, הנבאגו (המבורגר מעורב), קרוקט, אוקונומיאקי בסגנון הירושימה.</li><li><b>פירות ים:</b> טמפורה מעורבת (שרימפס), טקויאקי (תמנון), אוקונומיאקי (לעיתים דיונון ושרימפס יבשים), מיסו עם צדפות קטנות, ובמיאג׳ימה — צדפות (קאקי) בכל מקום.</li><li><b>בטוחים בדרך כלל:</b> יאקיטורי (עוף), גיוקאטסו ויקינקו (בקר), טפניאקי, אויאקו־דון וגיו־דון — ועדיין להראות את הכרטיס.</li></ul></div></div></div>
+</div><button type="button" class="food-btn" onclick="foodFull()">📱 פתח במסך מלא להצגה למלצר</button><button type="button" class="food-btn say-all" onclick="sayJa(this)" data-ja="私たち4人は、豚肉と、豚肉を使ったものすべて、エビ、カニ、貝類、イカ、タコが食べられません。ソースやスープ、だしに入っている場合も食べられません。牛肉、鶏肉、野菜は大丈夫です。ご協力ありがとうございます。">🔊 השמע את הכרטיס ביפנית</button><div class="food-phr"><h3>משפטים שימושיים</h3><div class="row"><button type="button" class="say" onclick="sayJa(this)" data-ja="これに豚肉は入っていますか？" aria-label="play">🔊</button><div class="q" lang="ja">これに豚肉は入っていますか？</div><div class="r">Kore ni butaniku wa haitte imasu ka?</div><div class="m">יש בזה חזיר?</div></div><div class="row"><button type="button" class="say" onclick="sayJa(this)" data-ja="エビ、カニ、貝、イカ、タコは入っていますか？" aria-label="play">🔊</button><div class="q" lang="ja">エビ、カニ、貝、イカ、タコは入っていますか？</div><div class="r">Ebi, kani, kai, ika, tako wa haitte imasu ka?</div><div class="m">יש בזה שרימפס, סרטן, צדפות, דיונון או תמנון?</div></div><div class="row"><button type="button" class="say" onclick="sayJa(this)" data-ja="豚肉なしでお願いします。" aria-label="play">🔊</button><div class="q" lang="ja">豚肉なしでお願いします。</div><div class="r">Butaniku nashi de onegaishimasu.</div><div class="m">בלי חזיר, בבקשה.</div></div><div class="row"><button type="button" class="say" onclick="sayJa(this)" data-ja="これを抜いてもらえますか？" aria-label="play">🔊</button><div class="q" lang="ja">これを抜いてもらえますか？</div><div class="r">Kore o nuite moraemasu ka?</div><div class="m">אפשר בלי זה? (ולהצביע על המרכיב)</div></div><div class="row"><button type="button" class="say" onclick="sayJa(this)" data-ja="牛肉か鶏肉の料理はありますか？" aria-label="play">🔊</button><div class="q" lang="ja">牛肉か鶏肉の料理はありますか？</div><div class="r">Gyūniku ka toriniku no ryōri wa arimasu ka?</div><div class="m">יש מנות עם בקר או עוף?</div></div><div class="row"><button type="button" class="say" onclick="sayJa(this)" data-ja="おすすめは何ですか？" aria-label="play">🔊</button><div class="q" lang="ja">おすすめは何ですか？</div><div class="r">Osusume wa nan desu ka?</div><div class="m">מה אתם ממליצים?</div></div></div><div class="food-warn"><h3>⚠️ איפה זה מסתתר ביפן</h3><ul><li><b>חזיר:</b> ראמן (מרק טונקוטסו ופרוסות צ׳אשו), גיוזה, טונקטסו וקטסו־דון, קארי יפני, הנבאגו (המבורגר מעורב), קרוקט, אוקונומיאקי בסגנון הירושימה.</li><li><b>פירות ים:</b> טמפורה מעורבת (שרימפס), טקויאקי (תמנון), אוקונומיאקי (לעיתים דיונון ושרימפס יבשים), מיסו עם צדפות קטנות, ובמיאג׳ימה — צדפות (קאקי) בכל מקום.</li><li><b>בטוחים בדרך כלל:</b> יאקיטורי (עוף), גיוקאטסו ויקינקו (בקר), טפניאקי, אויאקו־דון וגיו־דון — ועדיין להראות את הכרטיס.</li></ul></div></div></div>
+<div class="view-video" id="viewVideo_he"><div class="wrap vid-wrap"><div class="vid-frame"><iframe id="vidFrame_he" data-src="video.html?embed=1&amp;lang=he" allow="fullscreen; web-share" allowfullscreen title="video"></iframe></div><div class="vid-actions"><button type="button" onclick="shareVideo('he')">🔗 שתף את קישור הסרטון</button><a href="video.html?lang=he" target="_blank" rel="noopener">פתח במסך מלא ↗</a></div><p class="vid-note">הסרטון נבנה אוטומטית מהתוכנית ומתעדכן בכל שינוי. מי שמקבל את הקישור רואה תמיד את הגרסה האחרונה.</p></div></div>
 <div class="view-fx" id="viewFx_he">
       <div class="wrap fx-wrap">
         <h2>מחשבון המרה: שקל ⇄ ין</h2>
@@ -613,6 +628,7 @@ footer{padding:20px 0 70px; text-align:center; color:var(--ink-soft); font-size:
       <button type="button" id="tabMap_en" onclick="showView('en','map')">🗺️ Map</button>
       <button type="button" id="tabFx_en" onclick="showView('en','fx')">💴 Currency</button>
       <button type="button" id="tabFood_en" onclick="showView('en','food')">🍽️ Food</button>
+      <button type="button" id="tabVideo_en" onclick="showView('en','video')">🎬 Video</button>
     </div><div class="view-itinerary" id="viewItin_en"><nav class="jump"><div class="wrap"><a href="#reminders_en" style="color:var(--vermillion); font-weight:700;">🔔 Reminders</a><a href="#tokyo1_en">Tokyo</a><a href="#kawaguchiko_en">Hakone & Mt Fuji</a><a href="#takayama_en">Takayama — Spring Festival</a><a href="#kyoto_en">Kyoto</a><a href="#hiroshima_en">Hiroshima</a><a href="#tokyo2_en">Tokyo · Ginza</a><a href="#logistics_en">Getting around</a><a href="#open_en">Still to close</a></div></nav><main><div class="wrap"><div class="now-card" id="nowCard_en">
       <p class="eyebrow" id="nowEyebrow_en">Right now</p>
       <h2 id="nowTitle_en"></h2>
@@ -696,7 +712,8 @@ footer{padding:20px 0 70px; text-align:center; color:var(--ink-soft); font-size:
   <p class="jn" lang="ja">魚はできれば少なめでお願いします。<br>食べられないものが入っている料理は、教えていただけますか？<br>ご協力ありがとうございます。</p>
   <p class="he">🇮🇱 <b>בעברית:</b> ארבעתנו לא אוכלים: <b>חזיר</b> וכל מה שעשוי ממנו (בייקון, נקניק, צ׳אשו, בשר טחון, שומן חזיר, מרק עצמות חזיר); <b>שרימפס וסרטנים</b> (גם שרימפס קטנים); <b>צדפות למיניהן</b> (צדפות, סקאלופ, צדפות קטנות); <b>דיונון ותמנון</b> — גם כשהם רק ברוטב, במרק, בציר, בתוספת או במילוי. בקר, עוף וירקות — בסדר. דגים — מעט, אם אפשר. נשמח שתגידו לנו אם מנה מכילה משהו מזה. תודה!</p>
   <p class="en" lang="en">🇬🇧 We (all 4) do not eat <b>pork</b> or anything made from it, <b>shrimp, crab, shellfish</b> (oysters, scallops, clams), <b>squid or octopus</b> — including in sauces, soups, broth, toppings and fillings. Beef, chicken and vegetables are fine; little fish, please. Please tell us if a dish contains any of these. Thank you!</p>
-</div><button type="button" class="food-btn" onclick="foodFull()">📱 Open full screen to show the server</button><div class="food-phr"><h3>Useful phrases</h3><div class="row"><div class="q" lang="ja">これに豚肉は入っていますか？</div><div class="r">Kore ni butaniku wa haitte imasu ka?</div><div class="m">Is there pork in this?</div></div><div class="row"><div class="q" lang="ja">エビ、カニ、貝、イカ、タコは入っていますか？</div><div class="r">Ebi, kani, kai, ika, tako wa haitte imasu ka?</div><div class="m">Does this contain shrimp, crab, shellfish, squid or octopus?</div></div><div class="row"><div class="q" lang="ja">豚肉なしでお願いします。</div><div class="r">Butaniku nashi de onegaishimasu.</div><div class="m">Without pork, please.</div></div><div class="row"><div class="q" lang="ja">これを抜いてもらえますか？</div><div class="r">Kore o nuite moraemasu ka?</div><div class="m">Can you leave this out? (point at it)</div></div><div class="row"><div class="q" lang="ja">牛肉か鶏肉の料理はありますか？</div><div class="r">Gyūniku ka toriniku no ryōri wa arimasu ka?</div><div class="m">Do you have beef or chicken dishes?</div></div><div class="row"><div class="q" lang="ja">おすすめは何ですか？</div><div class="r">Osusume wa nan desu ka?</div><div class="m">What do you recommend?</div></div></div><div class="food-warn"><h3>⚠️ Where it hides in Japan</h3><ul><li><b>Pork:</b> ramen (tonkotsu broth, chashu), gyoza, tonkatsu and katsu-don, Japanese curry, hambāgu (mixed patty), korokke, Hiroshima-style okonomiyaki.</li><li><b>Seafood:</b> mixed tempura (shrimp), takoyaki (octopus), okonomiyaki (often squid or dried shrimp), clam miso soup, and oysters (kaki) everywhere on Miyajima.</li><li><b>Usually safe:</b> yakitori (chicken), gyukatsu and yakiniku (beef), teppanyaki, oyako-don and gyu-don — still show the card.</li></ul></div></div></div>
+</div><button type="button" class="food-btn" onclick="foodFull()">📱 Open full screen to show the server</button><button type="button" class="food-btn say-all" onclick="sayJa(this)" data-ja="私たち4人は、豚肉と、豚肉を使ったものすべて、エビ、カニ、貝類、イカ、タコが食べられません。ソースやスープ、だしに入っている場合も食べられません。牛肉、鶏肉、野菜は大丈夫です。ご協力ありがとうございます。">🔊 Play the card in Japanese</button><div class="food-phr"><h3>Useful phrases</h3><div class="row"><button type="button" class="say" onclick="sayJa(this)" data-ja="これに豚肉は入っていますか？" aria-label="play">🔊</button><div class="q" lang="ja">これに豚肉は入っていますか？</div><div class="r">Kore ni butaniku wa haitte imasu ka?</div><div class="m">Is there pork in this?</div></div><div class="row"><button type="button" class="say" onclick="sayJa(this)" data-ja="エビ、カニ、貝、イカ、タコは入っていますか？" aria-label="play">🔊</button><div class="q" lang="ja">エビ、カニ、貝、イカ、タコは入っていますか？</div><div class="r">Ebi, kani, kai, ika, tako wa haitte imasu ka?</div><div class="m">Does this contain shrimp, crab, shellfish, squid or octopus?</div></div><div class="row"><button type="button" class="say" onclick="sayJa(this)" data-ja="豚肉なしでお願いします。" aria-label="play">🔊</button><div class="q" lang="ja">豚肉なしでお願いします。</div><div class="r">Butaniku nashi de onegaishimasu.</div><div class="m">Without pork, please.</div></div><div class="row"><button type="button" class="say" onclick="sayJa(this)" data-ja="これを抜いてもらえますか？" aria-label="play">🔊</button><div class="q" lang="ja">これを抜いてもらえますか？</div><div class="r">Kore o nuite moraemasu ka?</div><div class="m">Can you leave this out? (point at it)</div></div><div class="row"><button type="button" class="say" onclick="sayJa(this)" data-ja="牛肉か鶏肉の料理はありますか？" aria-label="play">🔊</button><div class="q" lang="ja">牛肉か鶏肉の料理はありますか？</div><div class="r">Gyūniku ka toriniku no ryōri wa arimasu ka?</div><div class="m">Do you have beef or chicken dishes?</div></div><div class="row"><button type="button" class="say" onclick="sayJa(this)" data-ja="おすすめは何ですか？" aria-label="play">🔊</button><div class="q" lang="ja">おすすめは何ですか？</div><div class="r">Osusume wa nan desu ka?</div><div class="m">What do you recommend?</div></div></div><div class="food-warn"><h3>⚠️ Where it hides in Japan</h3><ul><li><b>Pork:</b> ramen (tonkotsu broth, chashu), gyoza, tonkatsu and katsu-don, Japanese curry, hambāgu (mixed patty), korokke, Hiroshima-style okonomiyaki.</li><li><b>Seafood:</b> mixed tempura (shrimp), takoyaki (octopus), okonomiyaki (often squid or dried shrimp), clam miso soup, and oysters (kaki) everywhere on Miyajima.</li><li><b>Usually safe:</b> yakitori (chicken), gyukatsu and yakiniku (beef), teppanyaki, oyako-don and gyu-don — still show the card.</li></ul></div></div></div>
+<div class="view-video" id="viewVideo_en"><div class="wrap vid-wrap"><div class="vid-frame"><iframe id="vidFrame_en" data-src="video.html?embed=1&amp;lang=en" allow="fullscreen; web-share" allowfullscreen title="video"></iframe></div><div class="vid-actions"><button type="button" onclick="shareVideo('en')">🔗 Share the video link</button><a href="video.html?lang=en" target="_blank" rel="noopener">Open full screen ↗</a></div><p class="vid-note">The video is built automatically from the plan and updates with every change. Anyone with the link always sees the latest version.</p></div></div>
 <div class="view-fx" id="viewFx_en">
       <div class="wrap fx-wrap">
         <h2>Currency converter: shekel ⇄ yen</h2>
@@ -1379,7 +1396,7 @@ function updateToggleLabel(){
 </style>
 <script>
 (function(){
-  var V = "1.10", LOG = [["1.10", "2026-11-28", ["טאב חדש ״🍽️ אוכל״: כרטיס מגבלות אוכל ביפנית ובעברית להצגה במסעדות, במסך מלא", "משפטים שימושיים ביפנית, ורשימה איפה מסתתרים חזיר ופירות ים"], ["New “🍽️ Food” tab: dietary card in Japanese and Hebrew to show at restaurants, full screen", "Useful Japanese phrases, and where pork and seafood hide"]], ["1.9", "2026-11-28", ["בטלפון: התאריך עבר לשורה מעל היום, כך שלתיאור הפעילויות יש כמעט את כל רוחב המסך"], ["On phones: the date moved to a row above the day, so the activities use almost the full screen width"]], ["1.8", "2026-11-28", ["הערות וטיפים מופיעים במקום הנכון בציר הזמן של כל יום", "כל קטע נסיעה הוא קישור לניווט בגוגל מפות, עם מחיר ואיך מזמינים", "לכל יום יש סוף ברור — חזרה למלון ואופציות לערב", "מספר גרסה והודעת ״מה חדש״ בכל עדכון"], ["Notes and tips now sit at the right point in each day’s timeline", "Every travel leg links to Google Maps directions, with fare and how to book", "Each day has a clear end — back at the hotel, plus evening options", "Version number and a “What’s new” message on every update"]], ["1.7", "2026-11-27", ["תוכנית יומית צעד-אחר-צעד עם שעות ואייקונים"], ["Step-by-step daily plan with times and icons"]], ["1.6", "2026-11-27", ["זמני נסיעה לכל יום · Gotemba Premium Outlets ב-12.4 · דרך Tokaido ו-Amazake-chaya כאופציות"], ["Travel time for each day · Gotemba Premium Outlets on 12 Apr · Old Tokaido road and Amazake-chaya as options"]], ["1.5", "2026-11-27", ["המלצות מטיילים ותזכורות לפי לוח זמנים · Fuji Speedway Hotel"], ["Traveller recommendations and dated reminders · Fuji Speedway Hotel"]]], KEY = 'japanTripSeenVersion';
+  var V = "1.11", LOG = [["1.11", "2026-11-28", ["טאב חדש ״🎬 סרטון״: כל המסלול יום אחרי יום עם תמונות, ומלון לכל לילה — מתעדכן אוטומטית עם התוכנית", "קישור לשיתוף הסרטון בלבד: bytzachi.github.io/japan-trip/video.html", "בטאב האוכל: כפתור 🔊 ליד כל משפט ביפנית שמקריא אותו בקול, וכפתור להשמעת הכרטיס כולו"], ["New “🎬 Video” tab: the whole route day by day with photos and each night’s hotel — updates automatically with the plan", "A link to share just the video: bytzachi.github.io/japan-trip/video.html", "Food tab: a 🔊 button next to every Japanese phrase reads it aloud, plus a button to play the whole card"]], ["1.10", "2026-11-28", ["טאב חדש ״🍽️ אוכל״: כרטיס מגבלות אוכל ביפנית ובעברית להצגה במסעדות, במסך מלא", "משפטים שימושיים ביפנית, ורשימה איפה מסתתרים חזיר ופירות ים"], ["New “🍽️ Food” tab: dietary card in Japanese and Hebrew to show at restaurants, full screen", "Useful Japanese phrases, and where pork and seafood hide"]], ["1.9", "2026-11-28", ["בטלפון: התאריך עבר לשורה מעל היום, כך שלתיאור הפעילויות יש כמעט את כל רוחב המסך"], ["On phones: the date moved to a row above the day, so the activities use almost the full screen width"]], ["1.8", "2026-11-28", ["הערות וטיפים מופיעים במקום הנכון בציר הזמן של כל יום", "כל קטע נסיעה הוא קישור לניווט בגוגל מפות, עם מחיר ואיך מזמינים", "לכל יום יש סוף ברור — חזרה למלון ואופציות לערב", "מספר גרסה והודעת ״מה חדש״ בכל עדכון"], ["Notes and tips now sit at the right point in each day’s timeline", "Every travel leg links to Google Maps directions, with fare and how to book", "Each day has a clear end — back at the hotel, plus evening options", "Version number and a “What’s new” message on every update"]], ["1.7", "2026-11-27", ["תוכנית יומית צעד-אחר-צעד עם שעות ואייקונים"], ["Step-by-step daily plan with times and icons"]], ["1.6", "2026-11-27", ["זמני נסיעה לכל יום · Gotemba Premium Outlets ב-12.4 · דרך Tokaido ו-Amazake-chaya כאופציות"], ["Travel time for each day · Gotemba Premium Outlets on 12 Apr · Old Tokaido road and Amazake-chaya as options"]], ["1.5", "2026-11-27", ["המלצות מטיילים ותזכורות לפי לוח זמנים · Fuji Speedway Hotel"], ["Traveller recommendations and dated reminders · Fuji Speedway Hotel"]]], KEY = 'japanTripSeenVersion';
   function lang(){ try{ return localStorage.getItem('japanTripLang') || document.documentElement.lang || 'he'; }catch(e){ return 'he'; } }
   function cmp(a,b){ a=a.split('.').map(Number); b=b.split('.').map(Number); for(var i=0;i<Math.max(a.length,b.length);i++){ var d=(a[i]||0)-(b[i]||0); if(d) return d; } return 0; }
   function show(since){
@@ -1405,12 +1422,45 @@ function updateToggleLabel(){
 })();
 </script>
 <script>
+function sayJa(btn){
+  var syn = window.speechSynthesis;
+  if(!syn){ alert('Speech not supported on this device'); return; }
+  var was = btn.classList.contains('on');
+  syn.cancel(); document.querySelectorAll('.say.on, .say-all.on').forEach(function(b){ b.classList.remove('on'); });
+  if(was) return;
+  var u = new SpeechSynthesisUtterance(btn.dataset.ja); u.lang = 'ja-JP'; u.rate = 0.85;
+  var vs = syn.getVoices().filter(function(v){ return /^ja/i.test(v.lang); });
+  if(vs.length) u.voice = vs.filter(function(v){ return v.localService; })[0] || vs[0];
+  u.onend = u.onerror = function(){ btn.classList.remove('on'); };
+  btn.classList.add('on'); syn.speak(u);
+}
+if(window.speechSynthesis){ speechSynthesis.getVoices(); speechSynthesis.onvoiceschanged = function(){ speechSynthesis.getVoices(); }; }
 function foodFull(){
   var d=document.createElement('div'); d.id='foodFull';
   d.innerHTML='<button type="button" class="close" aria-label="close">✕</button>'+document.querySelector('.food-card').outerHTML;
   d.querySelector('.close').onclick=function(){ d.remove(); };
   document.body.appendChild(d);
 }
+</script>
+<script>
+function shareVideo(lang){
+  var url = 'https://bytzachi.github.io/japan-trip/video.html' + (lang==='en' ? '?lang=en' : '');
+  var title = lang==='en' ? 'Japan, April 2027 — our route' : 'יפן, אפריל 2027 — המסלול שלנו';
+  if(navigator.share){ navigator.share({title:title, url:url}).catch(function(){}); }
+  else if(navigator.clipboard){ navigator.clipboard.writeText(url).then(function(){ alert(lang==='en'?'Link copied':'הקישור הועתק'); }); }
+}
+(function(){
+  var orig = window.showView;
+  if(!orig) return;
+  window.showView = function(lang, view){
+    orig(lang, view);
+    var b = document.getElementById('tabVideo_' + lang), v = document.getElementById('viewVideo_' + lang);
+    if(b) b.classList.toggle('active', view === 'video');
+    if(v) v.classList.toggle('show', view === 'video');
+    if(view === 'video'){ var f = document.getElementById('vidFrame_' + lang); if(f && !f.src) f.src = f.dataset.src; }
+    else { ['he','en'].forEach(function(l){ var f = document.getElementById('vidFrame_' + l); if(f && f.contentWindow) try{ f.contentWindow.postMessage('pause','*'); }catch(e){} }); }
+  };
+})();
 </script>
 </body>
 </html>
