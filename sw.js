@@ -1,5 +1,5 @@
 /* Offline support: keeps the page and the (encrypted) ticket files available without internet. */
-const VER = 'jt-v18';
+const VER = 'jt-v19';
 const CORE = ['./', 'index.html'];
 const VAULT = ['vault/data.enc', 'vault/p1.enc', 'vault/p2.enc', 'vault/p3.enc', 'vault/p4.enc'];
 
@@ -39,7 +39,7 @@ self.addEventListener('fetch', (e) => {
 
   // page and other same-origin files: newest version when online, saved copy when offline
   e.respondWith(
-    fetch(req)
+    fetch(req.url, { cache: 'no-cache', credentials: 'same-origin' })
       .then((r) => { if (r.ok) { const cp = r.clone(); caches.open(VER).then((c) => c.put(req, cp)); } return r; })
       .catch(() => caches.match(req, { ignoreSearch: true }).then((h) => h || caches.match('index.html')))
   );
