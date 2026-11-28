@@ -1305,6 +1305,40 @@ function updateToggleLabel(){
     }
   });
 })();
+</script><style>
+.ver-tag{display:block;margin-top:8px;font-size:.85em;opacity:.75;cursor:pointer;text-decoration:underline dotted;}
+#whatsNew{position:fixed;inset:0;background:rgba(20,30,50,.45);display:flex;align-items:center;justify-content:center;z-index:9999;padding:16px;}
+#whatsNew .box{background:#faf6ee;max-width:420px;width:100%;border-radius:14px;padding:18px 20px;box-shadow:0 10px 30px rgba(0,0,0,.25);max-height:80vh;overflow:auto;}
+#whatsNew h3{margin:0 0 4px;color:var(--indigo,#1f3a5f);} #whatsNew .vd{font-size:.85em;opacity:.7;margin-bottom:8px;}
+#whatsNew h4{margin:12px 0 4px;font-size:.95em;} #whatsNew ul{margin:0;padding-inline-start:20px;} #whatsNew li{margin:4px 0;}
+#whatsNew button{margin-top:14px;width:100%;padding:10px;border:0;border-radius:10px;background:var(--indigo,#1f3a5f);color:#fff;font-size:1em;}
+</style>
+<script>
+(function(){
+  var V = "1.8", LOG = [["1.8", "2026-11-28", ["הערות וטיפים מופיעים במקום הנכון בציר הזמן של כל יום", "כל קטע נסיעה הוא קישור לניווט בגוגל מפות, עם מחיר ואיך מזמינים", "לכל יום יש סוף ברור — חזרה למלון ואופציות לערב", "מספר גרסה והודעת ״מה חדש״ בכל עדכון"], ["Notes and tips now sit at the right point in each day’s timeline", "Every travel leg links to Google Maps directions, with fare and how to book", "Each day has a clear end — back at the hotel, plus evening options", "Version number and a “What’s new” message on every update"]], ["1.7", "2026-11-27", ["תוכנית יומית צעד-אחר-צעד עם שעות ואייקונים"], ["Step-by-step daily plan with times and icons"]], ["1.6", "2026-11-27", ["זמני נסיעה לכל יום · Gotemba Premium Outlets ב-12.4 · דרך Tokaido ו-Amazake-chaya כאופציות"], ["Travel time for each day · Gotemba Premium Outlets on 12 Apr · Old Tokaido road and Amazake-chaya as options"]], ["1.5", "2026-11-27", ["המלצות מטיילים ותזכורות לפי לוח זמנים · Fuji Speedway Hotel"], ["Traveller recommendations and dated reminders · Fuji Speedway Hotel"]]], KEY = 'japanTripSeenVersion';
+  function lang(){ try{ return localStorage.getItem('japanTripLang') || document.documentElement.lang || 'he'; }catch(e){ return 'he'; } }
+  function cmp(a,b){ a=a.split('.').map(Number); b=b.split('.').map(Number); for(var i=0;i<Math.max(a.length,b.length);i++){ var d=(a[i]||0)-(b[i]||0); if(d) return d; } return 0; }
+  function show(since){
+    var L = lang()==='en' ? 'en' : 'he', he = L==='he';
+    var items = since==='all' ? LOG : (!since ? [LOG[0]] : LOG.filter(function(e){ return cmp(e[0],since)>0; }));
+    if(!items.length) items = [LOG[0]];
+    var h = '<div class="box" dir="'+(he?'rtl':'ltr')+'"><h3>'+(he?'✨ מה חדש':'✨ What’s new')+'</h3><div class="vd">'+(he?'גרסה ':'Version ')+V+'</div>';
+    items.forEach(function(e){ h += '<h4>'+(he?'גרסה ':'Version ')+e[0]+' · '+e[1]+'</h4><ul>' + (he?e[2]:e[3]).map(function(t){return '<li>'+t+'</li>';}).join('') + '</ul>'; });
+    h += '<button type="button">'+(he?'הבנתי':'Got it')+'</button></div>';
+    var d = document.createElement('div'); d.id='whatsNew'; d.innerHTML=h;
+    function close(){ d.remove(); try{ localStorage.setItem(KEY, V); }catch(e){} }
+    d.querySelector('button').onclick = close; d.onclick = function(ev){ if(ev.target===d) close(); };
+    document.body.appendChild(d);
+  }
+  document.querySelectorAll('footer').forEach(function(f){
+    var en = /Japan|trip/.test(f.textContent) && !/[֐-׿]/.test(f.textContent);
+    var t = document.createElement('span'); t.className='ver-tag';
+    t.textContent = (en?'Version ':'גרסה ') + V + (en?' · What’s new':' · מה חדש');
+    t.onclick = function(){ show('all'); }; f.appendChild(t);
+  });
+  var seen = null; try{ seen = localStorage.getItem(KEY); }catch(e){}
+  if(seen !== V) setTimeout(function(){ show(seen); }, 600);
+})();
 </script>
 </body>
 </html>
