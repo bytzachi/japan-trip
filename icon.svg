@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1f3b73"/>
+      <stop offset="0.45" stop-color="#6c78b8"/>
+      <stop offset="0.75" stop-color="#f2a7a0"/>
+      <stop offset="1" stop-color="#fbd3b0"/>
+    </linearGradient>
+    <linearGradient id="mt" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#5a6aa8"/>
+      <stop offset="1" stop-color="#2d3a6e"/>
+    </linearGradient>
+    <linearGradient id="hill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#26315a"/>
+      <stop offset="1" stop-color="#141b36"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" fill="url(#sky)"/>
+  <!-- sun -->
+  <circle cx="256" cy="300" r="70" fill="#ffe6c4" opacity="0.55"/>
+  <!-- Mt Fuji -->
+  <path d="M-10 430 Q120 330 220 196 L292 196 Q392 330 522 430 Z" fill="url(#mt)"/>
+  <!-- snow cap -->
+  <path d="M220 196 L292 196 Q312 224 332 248 L318 242 L306 262 L290 240 L274 266 L258 240 L242 264 L228 240 L212 258 L202 242 L180 250 Q200 224 220 196 Z" fill="#ffffff"/>
+  <!-- foreground hill -->
+  <path d="M-10 512 L-10 410 Q120 360 250 400 Q380 440 522 395 L522 512 Z" fill="url(#hill)"/>
+  <!-- cherry blossom clouds on hill -->
+  <g fill="#f6b7c9">
+    <circle cx="300" cy="420" r="34"/><circle cx="340" cy="408" r="30"/><circle cx="378" cy="418" r="32"/>
+    <circle cx="418" cy="404" r="30"/><circle cx="458" cy="412" r="34"/><circle cx="498" cy="398" r="30"/>
+    <circle cx="20" cy="420" r="30"/><circle cx="-5" cy="440" r="30"/>
+  </g>
+  <g fill="#fbd5e0">
+    <circle cx="322" cy="402" r="18"/><circle cx="400" cy="398" r="18"/><circle cx="476" cy="394" r="18"/><circle cx="30" cy="404" r="16"/>
+  </g>
+  <!-- Pagoda (5 tiers) -->
+  <g transform="translate(150 0)">
+    <rect x="-4" y="160" width="8" height="40" fill="#c0392b"/>
+    <!-- spire rings -->
+    <g fill="#8e2a1f"><rect x="-9" y="175" width="18" height="4"/><rect x="-8" y="184" width="16" height="4"/><rect x="-7" y="193" width="14" height="4"/></g>
+    <!-- tiers: roof (dark) + body (red) -->
+    <g>
+      <path d="M-44 214 Q0 196 44 214 L36 220 L-36 220 Z" fill="#3a1a16"/>
+      <rect x="-24" y="220" width="48" height="18" fill="#d9442f"/>
+      <path d="M-52 246 Q0 226 52 246 L44 252 L-44 252 Z" fill="#3a1a16"/>
+      <rect x="-28" y="252" width="56" height="20" fill="#d9442f"/>
+      <path d="M-60 280 Q0 258 60 280 L52 286 L-52 286 Z" fill="#3a1a16"/>
+      <rect x="-32" y="286" width="64" height="22" fill="#d9442f"/>
+      <path d="M-68 316 Q0 292 68 316 L60 322 L-60 322 Z" fill="#3a1a16"/>
+      <rect x="-36" y="322" width="72" height="24" fill="#d9442f"/>
+      <path d="M-76 354 Q0 328 76 354 L68 360 L-68 360 Z" fill="#3a1a16"/>
+      <rect x="-40" y="360" width="80" height="40" fill="#d9442f"/>
+      <!-- windows -->
+      <g fill="#7a1f14">
+        <rect x="-10" y="224" width="20" height="10"/><rect x="-12" y="256" width="24" height="12"/>
+        <rect x="-14" y="290" width="28" height="14"/><rect x="-16" y="326" width="32" height="16"/><rect x="-18" y="366" width="36" height="26"/>
+      </g>
+    </g>
+  </g>
+  <!-- pagoda base hidden by trees in front -->
+  <g fill="#f3a3bb">
+    <circle cx="95" cy="430" r="40"/><circle cx="150" cy="420" r="38"/><circle cx="205" cy="432" r="40"/><circle cx="250" cy="446" r="34"/>
+  </g>
+  <g fill="#fbd0dd"><circle cx="120" cy="412" r="18"/><circle cx="180" cy="404" r="18"/><circle cx="228" cy="418" r="16"/></g>
+  <!-- petals -->
+  <g fill="#ffe1ea" opacity="0.9">
+    <ellipse cx="420" cy="120" rx="6" ry="3.5" transform="rotate(30 420 120)"/>
+    <ellipse cx="380" cy="80" rx="5" ry="3" transform="rotate(-20 380 80)"/>
+    <ellipse cx="460" cy="190" rx="5" ry="3" transform="rotate(50 460 190)"/>
+    <ellipse cx="70" cy="130" rx="5" ry="3" transform="rotate(10 70 130)"/>
+  </g>
+</svg>
